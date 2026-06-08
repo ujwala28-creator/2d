@@ -1,0 +1,38 @@
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load sample dataset (Iris dataset)
+df = sns.load_dataset("iris")
+
+# 1. Basic Inspection
+print("First 5 rows of dataset:\n", df.head())
+print("\nDataset Info:")
+print(df.info())
+print("\nSummary Statistics:")
+print(df.describe())
+
+# 2. Check Missing Values
+print("\nMissing values in dataset:")
+print(df.isnull().sum())
+
+# 3. Univariate Analysis - Distribution
+sns.histplot(df["sepal_length"], kde=True, bins=20, color="blue")
+plt.title("Distribution of Sepal Length")
+plt.show()
+
+# 4. Bivariate Analysis - Scatter Plot
+sns.scatterplot(x="sepal_length", y="petal_length", hue="species", data=df)
+plt.title("Sepal vs Petal Length by Species")
+plt.show()
+
+# 5. Multivariate Analysis - Pair Plot
+sns.pairplot(df, hue="species")
+plt.suptitle("Pair Plot of Iris Features", y=1.02)
+plt.show()
+
+# 6. Correlation Heatmap
+corr = df.corr(numeric_only=True)
+sns.heatmap(corr, annot=True, cmap="coolwarm")
+plt.title("Correlation Heatmap")
+plt.show()
